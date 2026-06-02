@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechDZ - متجر الإلكترونيات الجزائري</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #00c4ff;
+    --accent: #ff6b00;
+    --dark: #050d1a;
+    --card-bg: #0a1628;
+    --border: rgba(0,196,255,0.15);
+    --text: #e8f4ff;
+    --muted: #6a8aaa;
+    --green: #00ff88;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+  /* BACKGROUND GRID */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,196,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,196,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,13,26,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--primary);
+    text-shadow: 0 0 20px rgba(0,196,255,0.5);
+    letter-spacing: 2px;
+  }
+  .logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--primary); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .cart-btn {
+    background: var(--primary);
+    color: var(--dark);
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .cart-btn:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,196,255,0.3);
+  }
+
+  .cart-count {
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 900;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 5% 5%;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,196,255,0.12) 0%, transparent 70%);
+    top: -100px;
+    left: -100px;
+    pointer-events: none;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,107,0,0.08) 0%, transparent 70%);
+    bottom: 0;
+    right: 10%;
+    pointer-events: none;
+    animation: pulse 5s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .hero-content {
+    max-width: 600px;
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,196,255,0.1);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 .highlight {
+    color: var(--primary);
+    text-shadow: 0 0 30px rgba(0,196,255,0.4);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), #0080ff);
+    color: var(--dark);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,196,255,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,196,255,0.5);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.9rem 2rem;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(0,196,255,0.05);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat h3 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  .stat p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .hero-visual {
+    position: absolute;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 380px;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    50% { transform: translateY(-50%) translateX(-15px); }
+  }
+
+  .hero-circle {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(0,196,255,0.15), rgba(0,196,255,0.03));
+    border: 1px solid rgba(0,196,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-circle::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    border: 1px dashed rgba(0,196,255,0.1);
+    animation: spin 20s linear infinite;
+  }
+
+  .hero-circle::after {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    border-radius: 50%;
+    border: 1px dashed rgba(0,196,255,0.05);
+    animation: spin 30s linear infinite reverse;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-emoji { font-size: 6rem; }
+
+  /* ===== SECTION TITLE ===== */
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header p {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .section-line {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    margin: 0.8rem auto 0;
+    border-radius: 2px;
+  }
+
+  /* ===== CATEGORIES ===== */
+  .categories {
+    padding: 4rem 5%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+
+  .cat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    color: var(--text);
+    display: block;
+  }
+
+  .cat-card:hover {
+    border-color: var(--primary);
+    background: rgba(0,196,255,0.05);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,196,255,0.1);
+  }
+
+  .cat-icon { font-size: 2.5rem; margin-bottom: 0.7rem; display: block; }
+  .cat-name { font-size: 0.9rem; font-weight: 700; }
+  .cat-count { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* ===== PRODUCTS ===== */
+  .products {
+    padding: 4rem 5%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-tab {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .filter-tab:hover, .filter-tab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--dark);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s;
+    position: relative;
+    animation: fadeInUp 0.5s ease forwards;
+  }
+
+  .product-card:hover {
+    border-color: rgba(0,196,255,0.4);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,196,255,0.1);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--accent);
+    color: white;
+    padding: 0.25rem 0.7rem;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    z-index: 2;
+  }
+
+  .product-badge.new { background: var(--green); color: var(--dark); }
+  .product-badge.sale { background: var(--accent); }
+
+  .product-img {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(0,196,255,0.05), rgba(0,50,80,0.3));
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, var(--card-bg));
+  }
+
+  .product-info { padding: 1.2rem; }
+
+  .product-category {
+    font-size: 0.72rem;
+    color: var(--primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+  }
+
+  .product-name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .stars { color: #ffd700; font-size: 0.75rem; }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+  }
+
+  .price-block {}
+
+  .price-old {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .price-new {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  .price-currency { font-size: 0.8rem; }
+
+  .add-btn {
+    background: linear-gradient(135deg, var(--primary), #0080ff);
+    border: none;
+    color: var(--dark);
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+  }
+
+  .add-btn:hover {
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 5px 20px rgba(0,196,255,0.4);
+  }
+
+  /* ===== SPONSOR BANNER ===== */
+  .sponsor-section {
+    padding: 4rem 5%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sponsor-banner {
+    background: linear-gradient(135deg, rgba(0,196,255,0.1), rgba(0,50,100,0.3));
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sponsor-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0,196,255,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .sponsor-content h2 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 0.8rem;
+  }
+
+  .sponsor-content p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .social-platforms {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .platform-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .platform-chip.meta { border-color: #1877f2; color: #1877f2; }
+  .platform-chip.tiktok { border-color: #ff0050; color: #ff0050; }
+  .platform-chip.google { border-color: #fbbc05; color: #fbbc05; }
+  .platform-chip.snap { border-color: #fffc00; color: #c8c200; }
+
+  .sponsor-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .sponsor-stat {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .sponsor-stat h4 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  .sponsor-stat p { font-size: 0.78rem; color: var(--muted); }
+
+  /* ===== FEATURES ===== */
+  .features {
+    padding: 4rem 5%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .feature-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .feature-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .feature-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ===== CART MODAL ===== */
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    display: none;
+    justify-content: flex-end;
+    backdrop-filter: blur(5px);
+  }
+
+  .cart-overlay.open { display: flex; }
+
+  .cart-panel {
+    width: 400px;
+    max-width: 100%;
+    background: var(--card-bg);
+    border-right: 1px solid var(--border);
+    height: 100%;
+    overflow-y: auto;
+    padding: 2rem;
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+
+  .cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cart-header h3 { font-size: 1.2rem; font-weight: 700; }
+
+  .close-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+
+  .close-btn:hover { background: rgba(255,0,0,0.1); border-color: red; }
+
+  .cart-empty {
+    text-align: center;
+    padding: 3rem 0;
+    color: var(--muted);
+  }
+
+  .cart-empty span { font-size: 4rem; display: block; margin-bottom: 1rem; }
+
+  .cart-items { margin-bottom: 2rem; }
+
+  .cart-item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cart-item-emoji { font-size: 2.5rem; }
+
+  .cart-item-info { flex: 1; }
+  .cart-item-info h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .cart-item-info p { font-size: 0.8rem; color: var(--primary); font-weight: 700; }
+
+  .cart-item-remove {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+  }
+
+  .cart-item-remove:hover { color: red; }
+
+  .cart-total {
+    background: rgba(0,196,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .cart-total .amount { color: var(--primary); font-size: 1.2rem; }
+
+  .checkout-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary), #0080ff);
+    color: var(--dark);
+    border: none;
+    padding: 1rem;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .checkout-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,196,255,0.4); }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--green);
+    color: var(--dark);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    z-index: 300;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    padding: 3rem 5%;
+    margin-top: 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand .logo { font-size: 1.2rem; display: block; margin-bottom: 1rem; }
+  .footer-brand p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; }
+
+  .footer-col h4 { font-weight: 700; margin-bottom: 1rem; font-size: 0.95rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.5rem; }
+  .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+  .footer-col ul li a:hover { color: var(--primary); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .footer-flag { font-size: 1.2rem; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-visual { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .sponsor-banner { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">TECH<span>DZ</span></div>
+  <ul class="nav-links">
+    <li><a href="#">الرئيسية</a></li>
+    <li><a href="#">المنتجات</a></li>
+    <li><a href="#">العروض</a></li>
+    <li><a href="#">السبونصور</a></li>
+    <li><a href="#">تواصل معنا</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 السلة
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🇩🇿 متجر الكتروني جزائري 100%</div>
+    <h1>أحدث <span class="highlight">الإلكترونيات</span> بأفضل الأسعار</h1>
+    <p>تسوّق أحدث الهواتف، اللابتوبات، والإكسسوارات التقنية. توصيل لجميع ولايات الجزائر 🚚</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToProducts()">تسوّق الآن</button>
+      <button class="btn-outline">اعرف أكثر</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><h3>500+</h3><p>منتج متوفر</p></div>
+      <div class="stat"><h3>48</h3><p>ولاية نوصّل إليها</p></div>
+      <div class="stat"><h3>2k+</h3><p>زبون راضٍ</p></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-circle">
+      <span class="hero-emoji">📱</span>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="section-header">
+    <h2>تسوّق حسب الفئة</h2>
+    <p>اختر ما يناسبك من تشكيلتنا الواسعة</p>
+    <div class="section-line"></div>
+  </div>
+  <div class="cats-grid">
+    <a class="cat-card" href="#" onclick="filterProducts('هواتف')">
+      <span class="cat-icon">📱</span>
+      <div class="cat-name">الهواتف الذكية</div>
+      <div class="cat-count">45 منتج</div>
+    </a>
+    <a class="cat-card" href="#" onclick="filterProducts('لابتوب')">
+      <span class="cat-icon">💻</span>
+      <div class="cat-name">اللابتوبات</div>
+      <div class="cat-count">30 منتج</div>
+    </a>
+    <a class="cat-card" href="#" onclick="filterProducts('سماعات')">
+      <span class="cat-icon">🎧</span>
+      <div class="cat-name">سماعات</div>
+      <div class="cat-count">60 منتج</div>
+    </a>
+    <a class="cat-card" href="#" onclick="filterProducts('ساعات')">
+      <span class="cat-icon">⌚</span>
+      <div class="cat-name">ساعات ذكية</div>
+      <div class="cat-count">25 منتج</div>
+    </a>
+    <a class="cat-card" href="#" onclick="filterProducts('ألعاب')">
+      <span class="cat-icon">🎮</span>
+      <div class="cat-name">ألعاب</div>
+      <div class="cat-count">40 منتج</div>
+    </a>
+    <a class="cat-card" href="#" onclick="filterProducts('كاميرات')">
+      <span class="cat-icon">📸</span>
+      <div class="cat-name">كاميرات</div>
+      <div class="cat-count">20 منتج</div>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-header">
+    <h2>منتجاتنا المميزة</h2>
+    <p>أحدث التقنيات بأسعار تنافسية</p>
+    <div class="section-line"></div>
+  </div>
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="setFilter(this, 'all')">الكل</button>
+    <button class="filter-tab" onclick="setFilter(this, 'هواتف')">هواتف</button>
+    <button class="filter-tab" onclick="setFilter(this, 'لابتوب')">لابتوب</button>
+    <button class="filter-tab" onclick="setFilter(this, 'سماعات')">سماعات</button>
+    <button class="filter-tab" onclick="setFilter(this, 'ساعات')">ساعات</button>
+    <button class="filter-tab" onclick="setFilter(this, 'ألعاب')">ألعاب</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- SPONSOR SECTION -->
+<section class="sponsor-section">
+  <div class="sponsor-banner">
+    <div class="sponsor-content">
+      <h2>📣 روّج لمتجرك عبر السوشيال ميديا</h2>
+      <p>اعمل سبونصور احترافي لمنتجاتك على كبرى منصات التواصل الاجتماعي وابلغ ملايين الجزائريين بعروضك</p>
+      <div class="social-platforms">
+        <div class="platform-chip meta">👍 Meta (Facebook & Instagram)</div>
+        <div class="platform-chip tiktok">🎵 TikTok Ads</div>
+        <div class="platform-chip google">🔍 Google Ads</div>
+        <div class="platform-chip snap">👻 Snapchat</div>
+      </div>
+      <button class="btn-primary">ابدأ حملتك الإعلانية</button>
+    </div>
+    <div class="sponsor-stats">
+      <div class="sponsor-stat">
+        <h4>+20M</h4>
+        <p>مستخدم جزائري على Facebook</p>
+      </div>
+      <div class="sponsor-stat">
+        <h4>+8M</h4>
+        <p>مستخدم جزائري على TikTok</p>
+      </div>
+      <div class="sponsor-stat">
+        <h4>3x</h4>
+        <p>ضعف في المبيعات مع الإعلانات</p>
+      </div>
+      <div class="sponsor-stat">
+        <h4>100 دج</h4>
+        <p>تبدأ بها ميزانية الإعلان</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-header">
+    <h2>لماذا تختار TechDZ؟</h2>
+    <p>نقدم لك تجربة تسوق فريدة</p>
+    <div class="section-line"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🚚</span>
+      <h3>توصيل لكل الجزائر</h3>
+      <p>نوصّل لجميع الـ 58 ولاية خلال 24 إلى 72 ساعة</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💳</span>
+      <h3>دفع آمن</h3>
+      <p>الدفع عند الاستلام، Dahabia، أو CIB</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔄</span>
+      <h3>إرجاع مجاني</h3>
+      <p>إرجاع المنتج خلال 7 أيام بدون أي رسوم</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">✅</span>
+      <h3>منتجات أصلية</h3>
+      <p>جميع منتجاتنا أصلية ومضمونة 100%</p>
+    </div>
+  </div>
+</section>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="handleCartClick(event)">
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>🛒 سلة التسوق</h3>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cartContent">
+      <div class="cart-empty">
+        <span>🛒</span>
+        <p>سلتك فارغة</p>
+        <p style="font-size:0.8rem;margin-top:0.3rem">أضف منتجات لتبدأ التسوق</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">TECH<span style="color:var(--accent)">DZ</span></span>
+      <p>متجرك الإلكتروني الجزائري للإلكترونيات والتقنية. نقدم أحدث المنتجات بأفضل الأسعار مع توصيل لجميع ولايات الجزائر.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#">الرئيسية</a></li>
+        <li><a href="#">المنتجات</a></li>
+        <li><a href="#">العروض</a></li>
+        <li><a href="#">من نحن</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>خدمة الزبائن</h4>
+      <ul>
+        <li><a href="#">تتبع طلبك</a></li>
+        <li><a href="#">سياسة الإرجاع</a></li>
+        <li><a href="#">الأسئلة الشائعة</a></li>
+        <li><a href="#">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li><a href="#">📘 Facebook</a></li>
+        <li><a href="#">📸 Instagram</a></li>
+        <li><a href="#">🎵 TikTok</a></li>
+        <li><a href="#">💬 WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 TechDZ - جميع الحقوق محفوظة</span>
+    <span>صُنع بـ ❤️ في الجزائر <span class="footer-flag">🇩🇿</span></span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ تمت الإضافة إلى السلة!</div>
+
+<script>
+const products = [
+  { id:1, name:'Samsung Galaxy S24 Ultra', category:'هواتف', price:185000, oldPrice:210000, emoji:'📱', badge:'sale', rating:4.8, reviews:124 },
+  { id:2, name:'iPhone 15 Pro Max', category:'هواتف', price:250000, oldPrice:280000, emoji:'📱', badge:'sale', rating:4.9, reviews:89 },
+  { id:3, name:'MacBook Pro M3', category:'لابتوب', price:320000, oldPrice:null, emoji:'💻', badge:'new', rating:4.9, reviews:45 },
+  { id:4, name:'Dell XPS 15', category:'لابتوب', price:195000, oldPrice:220000, emoji:'💻', badge:'sale', rating:4.7, reviews:67 },
+  { id:5, name:'AirPods Pro 2', category:'سماعات', price:45000, oldPrice:55000, emoji:'🎧', badge:'sale', rating:4.8, reviews:201 },
+  { id:6, name:'Sony WH-1000XM5', category:'سماعات', price:55000, oldPrice:null, emoji:'🎧', badge:'new', rating:4.9, reviews:156 },
+  { id:7, name:'Apple Watch Series 9', category:'ساعات', price:65000, oldPrice:75000, emoji:'⌚', badge:'sale', rating:4.7, reviews:93 },
+  { id:8, name:'PlayStation 5', category:'ألعاب', price:95000, oldPrice:null, emoji:'🎮', badge:'new', rating:4.9, reviews:312 },
+];
+
+let cart = [];
+let currentFilter = 'all';
+
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map((p, i) => `
+    <div class="product-card" style="animation-delay:${i * 0.1}s">
+      ${p.badge ? `<div class="product-badge ${p.badge}">${p.badge === 'new' ? '🆕 جديد' : '🔥 تخفيض'}</div>` : ''}
+      <div class="product-img">${p.emoji}</div>
+      <div class="product-info">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-rating">
+          <span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span>
+          <span>${p.rating} (${p.reviews})</span>
+        </div>
+        <div class="product-footer">
+          <div class="price-block">
+            ${p.oldPrice ? `<div class="price-old">${p.oldPrice.toLocaleString()} دج</div>` : ''}
+            <div class="price-new">${p.price.toLocaleString()} <span class="price-currency">دج</span></div>
+          </div>
+          <button class="add-btn" onclick="addToCart(${p.id})">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setFilter(btn, filter) {
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = filter;
+  renderProducts(filter);
+}
+
+function filterProducts(cat) {
+  currentFilter = cat;
+  scrollToProducts();
+  document.querySelectorAll('.filter-tab').forEach(b => {
+    b.classList.toggle('active', b.textContent === cat || (cat === 'all' && b.textContent === 'الكل'));
+  });
+  renderProducts(cat);
+}
+
+function scrollToProducts() {
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) { existing.qty++; }
+  else { cart.push({ ...product, qty: 1 }); }
+  updateCartCount();
+  showToast(`✅ ${product.name} أُضيف للسلة!`);
+  renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCartCount();
+  renderCart();
+}
+
+function updateCartCount() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = total;
+}
+
+function renderCart() {
+  const content = document.getElementById('cartContent');
+  if (cart.length === 0) {
+    content.innerHTML = `<div class="cart-empty"><span>🛒</span><p>سلتك فارغة</p><p style="font-size:0.8rem;margin-top:0.3rem">أضف منتجات لتبدأ التسوق</p></div>`;
+    return;
+  }
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  content.innerHTML = `
+    <div class="cart-items">
+      ${cart.map(i => `
+        <div class="cart-item">
+          <span class="cart-item-emoji">${i.emoji}</span>
+          <div class="cart-item-info">
+            <h4>${i.name}</h4>
+            <p>${(i.price * i.qty).toLocaleString()} دج × ${i.qty}</p>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${i.id})">🗑️</button>
+        </div>
+      `).join('')}
+    </div>
+    <div class="cart-total">
+      <span>المجموع الكلي:</span>
+      <span class="amount">${total.toLocaleString()} دج</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">💳 اتمام الطلب (الدفع عند الاستلام)</button>
+  `;
+}
+
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function handleCartClick(e) {
+  if (e.target === document.getElementById('cartOverlay')) toggleCart();
+}
+
+function checkout() {
+  cart = [];
+  updateCartCount();
+  renderCart();
+  toggleCart();
+  showToast('🎉 تم تأكيد طلبك! سنتواصل معك قريباً');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+renderProducts();
+</script>
+</body>
+</html>
